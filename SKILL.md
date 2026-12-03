@@ -29,7 +29,7 @@ claude mcp add --transport http gighq https://mcp.gighq.ai/mcp
 
 **Claude Desktop / claude.ai:** Settings → Connectors → Add custom connector → paste `https://mcp.gighq.ai/mcp` → Connect.
 
-**ChatGPT:** install the GigHQ.ai app from https://chatgpt.com/plugins/gighq-ai, or add a custom connector with the same URL.
+**ChatGPT:** install the GigHQ.ai app from https://chatgpt.com/plugins/plugin_asdk_app_69f4f32f6c90819189c4e591859d3ab8, or add a custom connector with `https://mcp.gighq.ai/mcp`.
 
 **Cursor / other JSON-config clients**
 ```json
