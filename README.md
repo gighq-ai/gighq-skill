@@ -2,7 +2,7 @@
 
 <p align="center"><img src="logo.png" alt="GigHQ" width="400"></p>
 
-**Let your AI agent run your job search.** The [GigHQ.ai](https://www.gighq.ai) App is a free Career Copilot for job seekers. This skill connects Claude Code, Claude, ChatGPT, Cursor, OpenClaw, and other MCP clients to the [GigHQ MCP Server](https://www.gighq.ai/mcp-server/) — the backbone and data layer for the AI tools you already use. With it, your agent can track applications, flag stale ones, write your weekly pipeline report, gather job-fit evidence, check Job Market Radar hiring signals and H-1B sponsorship, and keep your profile and Career Journal up to date.
+**Let your AI agent run your job search.** The [GigHQ](https://www.gighq.ai) App is a free Career Copilot for job seekers. This skill connects Claude Code, Claude, ChatGPT, Cursor, OpenClaw, and other MCP clients to the [GigHQ MCP Server](https://www.gighq.ai/mcp-server/) — the backbone and data layer for the AI tools you already use. With it, your agent can track applications, flag stale ones, write your weekly pipeline report, gather job-fit evidence, check Job Market Radar hiring signals and H-1B sponsorship, and keep your profile and Career Journal up to date.
 
 ## What it can do
 - Track a new application (with duplicate check) and move it through your pipeline
@@ -12,6 +12,7 @@
 - H-1B sponsorship lookup, plus company and job hiring signals (Job Market Radar / Community Signal)
 - Notes, contacts, and Career Journal entries
 - Profile updates: work experience, education, certifications, and profile sections (volunteer, board, portfolio, projects, awards, publications, speaking, languages, or custom)
+- Export a read-only, career-only backup of your profile and Career Journal before bulk edits or deletes, or to keep a copy of your career history
 
 ## Install
 
@@ -26,7 +27,7 @@ Other clients: add a custom connector with `https://mcp.gighq.ai/mcp`. ChatGPT u
 # Claude Code (personal)
 mkdir -p ~/.claude/skills/gighq && curl -fsSL https://raw.githubusercontent.com/gighq-ai/gighq-skill/main/SKILL.md -o ~/.claude/skills/gighq/SKILL.md
 # OpenClaw / ClawHub
-clawhub install gighq-ai/gighq
+openclaw skills install @gighq-ai/gighq
 ```
 
 ## Try it
@@ -37,7 +38,7 @@ clawhub install gighq-ai/gighq
 
 ## Links
 - MCP docs: https://www.gighq.ai/mcp-server/
-- Sign up (free): https://app.gighq.ai
+- Sign up (free): https://app.gighq.ai/auth/sign-up
 - Privacy: your GigHQ data stays scoped to your account, and the agent never sees your password.
 
 MIT licensed.
