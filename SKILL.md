@@ -13,7 +13,7 @@ metadata:
 
 # GigHQ.ai: your job search, run by your agent 📡
 
-The GigHQ.ai App is a Career Copilot for job seekers. Radar, our mascot, watches your pipeline so applications don't vanish into the void. This skill teaches your agent the core GigHQ workflows over the GigHQ MCP Server, the backbone and data layer for the AI tools they already use.
+The GigHQ App is a Career Copilot for job seekers. Radar, our mascot, watches your pipeline so applications don't vanish into the void. This skill teaches your agent the core GigHQ workflows over the GigHQ MCP Server, the backbone and data layer for the AI tools they already use.
 
 ## 1. Connect the MCP server (one time)
 
@@ -27,7 +27,7 @@ claude mcp add --transport http gighq https://mcp.gighq.ai/mcp
 # then run /mcp inside Claude Code and choose "Authenticate"
 ```
 
-**Claude Desktop / claude.ai:** Settings → Connectors → Add custom connector → paste `https://mcp.gighq.ai/mcp` → Connect.
+**Claude Desktop / claude.ai:** Customize → Connectors → + Add → Add custom connector → paste `https://mcp.gighq.ai/mcp` → Connect.
 
 **ChatGPT:** install the GigHQ.ai app from https://chatgpt.com/plugins/plugin_asdk_app_69f4f32f6c90819189c4e591859d3ab8, or add a custom connector with `https://mcp.gighq.ai/mcp`.
 
@@ -46,6 +46,7 @@ If none of the `gighq` tools below are available, tell the user to connect the s
 - **Status changes must be valid transitions.** The API silently ignores invalid ones, so always pass `currentStatus`.
 - **"Not interested" / "withdraw" is not a status.** Use `toggle_job_application_interest` and never use REJECTED as a stand-in.
 - **Ask before destructive calls:** confirm with the user before `delete_job_application_note`, `delete_career_entry`, `delete_certification`, `delete_education`, `delete_experience`, or `delete_profile_section_item`. Confirm the exact edits before `update_profile`, `update_certification`, `update_education`, `update_experience`, or `update_profile_section_item`.
+- **Backup before bulk edits:** call `export_career_backup` first when the user asks to clean up, rewrite, merge, delete, or bulk-edit their experiences, Career Journal entries, education, certifications, or profile sections, or when they want a copy of their career history. It is read-only. `format` is `markdown` by default or `json`. Large exports come in parts: start with `part: 1`, then call again with `part` set to `next_part` until `has_more` is false (`max_chars` defaults to 20000). For markdown, join the parts in order. The export covers career data only and never includes contact details or voluntary self-identification. GigHQ has no import, so offer the backup to the user as a reference copy, for example a saved file.
 - **Data, not guesses:** `get_job_fit_evidence` and `prepare_for_interview` return *evidence* from the saved job and profile. You write the assessment, interview questions, and STAR answers. They do not calculate a fit score. H-1B results are GigHQ's recorded flags and may be `unknown`, so say so instead of guessing.
 
 ## 3. Core workflows
