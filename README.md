@@ -10,7 +10,7 @@
 - Weekly job-search summary: conversion rates, longest-open apps, focus for the week
 - Job-fit evidence against a saved role (you write the assessment) and interview-prep context
 - H-1B sponsorship lookup, plus company and job hiring signals (Job Market Radar / Community Signal)
-- Notes, contacts, and Career Journal entries
+- Notes, contacts (create, update, and link them to applications), Career Journal entries, and email drafts saved in GigHQ (the agent never sends email)
 - Profile updates: work experience, education, certifications, and profile sections (volunteer, board, portfolio, projects, awards, publications, speaking, languages, or custom)
 - Export a read-only, career-only backup of your profile and Career Journal before bulk edits or deletes, or to keep a copy of your career history
 

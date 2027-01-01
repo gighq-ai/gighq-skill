@@ -45,7 +45,7 @@ If none of the `gighq` tools below are available, tell the user to connect the s
 - **Avoid duplicates:** call `find_job_application(company, job)` before `create_job_application`.
 - **Status changes must be valid transitions.** The API silently ignores invalid ones, so always pass `currentStatus`.
 - **"Not interested" / "withdraw" is not a status.** Use `toggle_job_application_interest` and never use REJECTED as a stand-in.
-- **Ask before destructive calls:** confirm with the user before `delete_job_application_note`, `delete_career_entry`, `delete_certification`, `delete_education`, `delete_experience`, or `delete_profile_section_item`. Confirm the exact edits before `update_profile`, `update_certification`, `update_education`, `update_experience`, or `update_profile_section_item`.
+- **Ask before destructive calls:** confirm with the user before `delete_job_application_note`, `delete_career_entry`, `delete_certification`, `delete_education`, `delete_experience`, or `delete_profile_section_item`. Confirm the exact edits before `update_profile`, `update_certification`, `update_education`, `update_experience`, `update_profile_section_item`, `update_profile_section`, or `update_contact`.
 - **Backup before bulk edits:** call `export_career_backup` first when the user asks to clean up, rewrite, merge, delete, or bulk-edit their experiences, Career Journal entries, education, certifications, or profile sections, or when they want a copy of their career history. It is read-only. `format` is `markdown` by default or `json`. Large exports come in parts: start with `part: 1`, then call again with `part` set to `next_part` until `has_more` is false (`max_chars` defaults to 20000). For markdown, join the parts in order. The export covers career data only and never includes contact details or voluntary self-identification. GigHQ has no import, so offer the backup to the user as a reference copy, for example a saved file.
 - **Data, not guesses:** `get_job_fit_evidence` and `prepare_for_interview` return *evidence* from the saved job and profile. You write the assessment, interview questions, and STAR answers. They do not calculate a fit score. H-1B results are GigHQ's recorded flags and may be `unknown`, so say so instead of guessing.
 
@@ -96,7 +96,7 @@ Withdraw: `toggle_job_application_interest({uuid, currentIsActive: true})`. Reac
 - `get_job_details({jobId, startDate?, endDate?})` returns applicants by status, average days per stage, and Community Signal for a listing.
 
 ### Update the profile
-- `get_profile()` returns a core snapshot (name, summary, location, career stage, target role, resume metadata). It does **not** return professional links, phone, email signature, or voluntary self-identification — ask the user for those before writing them with `update_profile`. Confirm edits first; omitted fields are left unchanged.
+- `get_profile()` returns a core snapshot (name, summary, location, career stage, and target role). It never returns the original uploaded resume file or its file metadata. It does **not** return professional links, phone, email signature, or voluntary self-identification — ask the user for those before writing them with `update_profile`. Confirm edits first; omitted fields are left unchanged.
 - Optional flags all default to `false`. Pass `include_experience`, `include_education`, `include_skills`, `include_certifications`, or `include_sections` as `true` to add that data in the same response.
 - Work experience: `list_experiences`, `add_experience`, `update_experience`, `delete_experience`. Confirm before saving or deleting. To edit a description, start from `description_markdown`.
 - Education: `list_education`, `add_education`, `update_education`, `delete_education`.
@@ -107,12 +107,13 @@ Withdraw: `toggle_job_application_interest({uuid, currentIsActive: true})`. Reac
 Volunteer work, board seats, portfolio pieces, projects, awards, publications, speaking engagements, languages, and custom sections live here, not in experience or education.
 1. Read items with `get_profile({include_sections: true})` (or the `gighq://profile-sections` resource). If sections cannot be loaded, the rest of the profile is still returned with `sections: null`.
 2. Add an item with `add_profile_section_item({kind, title, ...})`. `kind` is one of `volunteer`, `board`, `portfolio`, `project`, `award`, `publication`, `speaking`, `language`, or `custom`. `kind: "custom"` also requires `section_title`. Confirm details first; each call creates a new item.
-3. Edit with `update_profile_section_item({uuid, ...})` (partial; omitted fields stay unchanged) or remove with `delete_profile_section_item({uuid})`. Confirm first. Renaming or deleting a whole section is done in the GigHQ app.
+3. Edit with `update_profile_section_item({uuid, ...})` (partial; omitted fields stay unchanged) or remove with `delete_profile_section_item({uuid})`. Confirm first. To rename a section, change whether it appears on the resume, or change its position, call `update_profile_section({section_uuid, title?, show_on_resume?, position?})` with the section uuid, not an item uuid, and confirm first. Deleting a whole section is done in the GigHQ app.
 
 ### Handy extras
 - `get_recent_applications()`: the 10 latest (mention `totalCount` if there are more).
 - `get_job_application({uuid})` gives full detail. For notes, use `list_job_application_notes({application_id})` and `update_job_application_note` to edit.
-- Contacts: `search_contacts`, `get_contact`, `add_contact_interaction`, `update_contact_status` (contacts can't be created over MCP).
+- Contacts: `search_contacts`, `get_contact`, `create_contact`, `update_contact`, `add_contact_interaction`, `update_contact_status`, `link_contact_to_job_application`, and `unlink_contact_from_job_application`. `create_contact` finds or creates a contact and dedupes on LinkedIn URL, then email. Confirm the details first. If there is no email or LinkedIn URL, search by name before creating. `update_contact` changes saved details, not outreach status. Deleting and bulk-importing contacts are only available in the GigHQ app.
+- Email drafts: `list_email_drafts` lists open drafts, optionally for one application. `create_email_draft` saves a draft for a saved application and never sends it. The recipient must be a saved contact (`contact_id` or `to_email`); if they are not saved, call `create_contact` first. Show the subject and body and confirm before saving, then give the user the `draftUrl` and say nothing was sent.
 - Career journal: `get_career_journal_prompts`, `list_experiences`, `add_career_entry` (ask for scale, result, and impact numbers), `list_career_entries`, `get_career_entry`, `update_career_entry`.
 
 ## 4. Example prompts
