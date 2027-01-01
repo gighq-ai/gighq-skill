@@ -14,6 +14,15 @@
 - Profile updates: work experience, education, certifications, and profile sections (volunteer, board, portfolio, projects, awards, publications, speaking, languages, or custom)
 - Export a read-only, career-only backup of your profile and Career Journal before bulk edits or deletes, or to keep a copy of your career history
 
+## Where to use GigHQ
+
+- [GigHQ MCP Server overview](https://www.gighq.ai/mcp-server/): connect your AI assistant to your job search
+- [Use GigHQ inside ChatGPT](https://www.gighq.ai/gighq-in-chatgpt/)
+- [Use GigHQ inside Claude](https://www.gighq.ai/gighq-in-claude/)
+- [Connect Meta Muse to GigHQ for your job search](https://www.gighq.ai/meta-muse/)
+- [Connect Grok Bot to GigHQ for your job search](https://www.gighq.ai/grok-bot/)
+- [Personal AI agents for job search](https://www.gighq.ai/personal-ai-agents/)
+
 ## Install
 
 **1. Connect the GigHQ MCP server** (Streamable HTTP, OAuth sign-in, no API key):
@@ -37,7 +46,6 @@ openclaw skills install @gighq-ai/gighq
 > "Help me prepare for my Stripe interview."
 
 ## Links
-- MCP docs: https://www.gighq.ai/mcp-server/
 - Sign up (free): https://app.gighq.ai/auth/sign-up
 - Privacy: your GigHQ data stays scoped to your account, and the agent never sees your password.
 
